@@ -54,7 +54,6 @@ class Barrier {
         this.pressureBarrier.connect("trigger", this.onTrigger.bind(this));
         const { x1, x2, y1, y2 } = this.position;
         this.nativeBarrier = new Meta.Barrier({
-            display: global.display,
             x1,
             x2,
             y1,
