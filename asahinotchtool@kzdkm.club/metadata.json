@@ -3,7 +3,10 @@
   "description": "Macbook notch integration with GNOME desktop on asahi linux",
   "uuid": "asahinotchtool@kzdkm.club",
   "shell-version": [
-    "45"
+    "45",
+    "46",
+    "47",
+    "48"
   ],
   "session-modes": ["user", "unlock-dialog"]
 }
