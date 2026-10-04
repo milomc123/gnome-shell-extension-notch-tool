@@ -415,12 +415,18 @@ class PeekTopBarOnFullscreenExtension extends Extension {
 
     enable() {
         log(`Enabling extension ${this.uuid}`);
-        if (Meta.is_wayland_compositor()) {
-            this.panelManager = WaylandPanelManager.createAndInitialize(this.path);
-        }
-        else {
+
+        const isWayland = typeof Meta.is_wayland_compositor === 'function'
+            ? Meta.is_wayland_compositor()
+            : true; // GNOME 50+ is always a Wayland compositor
+
+        if (isWayland) {
+            this.panelManager =
+                WaylandPanelManager.createAndInitialize(this.path);
+        } else {
             this.panelManager = new X11PanelManager();
         }
+
         const layoutManager = Main.layoutManager;
         this.hotCornersSub = layoutManager.connect("hot-corners-changed", () => {
             this.setupHotEdge();
